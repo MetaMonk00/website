@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dog Grooming Website Intake — GrowWise Business Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gw-orange: #FF8C00;
+      --gw-orange-hover: #e07800;
+      --gw-dark: #1a1a1a;
+      --gw-card: #222222;
+      --gw-surface: #2a2a2a;
+      --gw-border: #3a3a3a;
+      --gw-text: #ffffff;
+      --gw-muted: #888888;
+      --gw-label: #aaaaaa;
+    }
+    html, body {
+      min-height: 100%;
+      background: #111111;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gw-text);
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 16px 60px;
+    }
+    .gw-card {
+      background: var(--gw-card);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .gw-header {
+      background: var(--gw-dark);
+      padding: 24px 32px 20px;
+      border-bottom: 1px solid var(--gw-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .gw-logo {
+      font-family: 'DM Serif Display', serif;
+      color: var(--gw-orange);
+      font-size: 24px;
+      letter-spacing: -0.5px;
+    }
+    .gw-logo span { color: #fff; }
+    .gw-tagline { color: var(--gw-muted); font-size: 12px; margin-left: auto; }
+    .gw-progress-wrap { padding: 24px 32px 0; }
+    .gw-progress-bar { display: flex; align-items: center; }
+    .gw-step-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600; flex-shrink: 0; transition: all 0.3s;
+    }
+    .gw-step-dot.done { background: var(--gw-orange); color: #fff; }
+    .gw-step-dot.active { background: var(--gw-orange); color: #fff; box-shadow: 0 0 0 4px rgba(255,140,0,0.2); }
+    .gw-step-dot.todo { background: var(--gw-border); color: #666; }
+    .gw-step-line { flex: 1; height: 2px; background: var(--gw-border); transition: background 0.3s; }
+    .gw-step-line.done { background: var(--gw-orange); }
+    .gw-progress-labels { display: flex; justify-content: space-between; padding: 6px 0 0; }
+    .gw-progress-label { font-size: 10px; color: var(--gw-muted); text-align: center; flex: 1; transition: color 0.2s; }
+    .gw-progress-label.active { color: var(--gw-orange); }
+    .gw-body { padding: 28px 32px 8px; }
+    .gw-step-title { font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .gw-step-sub { font-size: 13px; color: var(--gw-muted); margin-bottom: 24px; }
+    .gw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .gw-field { display: flex; flex-direction: column; gap: 6px; }
+    .gw-field.span2 { grid-column: 1 / -1; }
+    label {
+      font-size: 11px; font-weight: 500; color: var(--gw-label);
+      text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    input[type=text], input[type=email], input[type=tel], input[type=url], input[type=number],
+    textarea, select {
+      background: var(--gw-surface); border: 1px solid var(--gw-border);
+      border-radius: 8px; color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: 14px; padding: 11px 14px; width: 100%;
+      transition: border-color 0.2s; outline: none;
+      appearance: none; -webkit-appearance: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gw-orange); }
+    input::placeholder, textarea::placeholder { color: #555; }
+    textarea { resize: vertical; min-height: 90px; }
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px;
+    }
+    select option { background: #222; color: #fff; }
+    .gw-checkbox-group, .gw-radio-group { display: flex; flex-direction: column; gap: 8px; }
+    .gw-check-item, .gw-radio-item {
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+      background: var(--gw-surface); border: 1px solid var(--gw-border);
+      border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #ccc;
+      transition: border-color 0.2s, background 0.2s, color 0.2s; user-select: none;
+    }
+    .gw-check-item:hover, .gw-radio-item:hover { border-color: #555; }
+    .gw-check-item.selected, .gw-radio-item.selected {
+      border-color: var(--gw-orange); background: rgba(255,140,0,0.07); color: #fff;
+    }
+    .gw-fake-check {
+      width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid #555;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .gw-fake-radio {
+      width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #555;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .gw-check-item.selected .gw-fake-check { background: var(--gw-orange); border-color: var(--gw-orange); }
+    .gw-check-item.selected .gw-fake-check::after { content: '✓'; color: #fff; font-size: 11px; font-weight: 700; }
+    .gw-radio-item.selected .gw-fake-radio { border-color: var(--gw-orange); }
+    .gw-radio-item.selected .gw-fake-radio::after { content: ''; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--gw-orange); }
+    .gw-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gw-tone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gw-tone-item {
+      background: var(--gw-surface); border: 1px solid var(--gw-border);
+      border-radius: 8px; padding: 11px 14px; cursor: pointer; transition: all 0.2s; user-select: none;
+    }
+    .gw-tone-item:hover { border-color: #555; }
+    .gw-tone-item.selected { border-color: var(--gw-orange); background: rgba(255,140,0,0.07); }
+    .gw-tone-name { font-size: 13px; color: #ccc; font-weight: 500; }
+    .gw-tone-desc { font-size: 11px; color: #666; margin-top: 3px; }
+    .gw-tone-item.selected .gw-tone-name { color: #fff; }
+    .gw-color-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+    .gw-color-swatch {
+      height: 34px; border-radius: 6px; border: 2px solid transparent;
+      cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    }
+    .gw-color-swatch:hover { transform: scale(1.08); }
+    .gw-color-swatch.selected { border-color: #fff; transform: scale(1.12); }
+    .gw-tag-input-wrap {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      background: var(--gw-surface); border: 1px solid var(--gw-border);
+      border-radius: 8px; padding: 8px 10px; min-height: 46px; cursor: text; transition: border-color 0.2s;
+    }
+    .gw-tag-input-wrap:focus-within { border-color: var(--gw-orange); }
+    .gw-tag {
+      background: rgba(255,140,0,0.15); color: var(--gw-orange);
+      font-size: 12px; padding: 3px 10px 3px 12px; border-radius: 20px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .gw-tag-x { cursor: pointer; opacity: 0.7; font-size: 16px; line-height: 1; }
+    .gw-tag-x:hover { opacity: 1; }
+    .gw-tag-inp {
+      background: transparent; border: none; outline: none;
+      color: #fff; font-size: 13px; font-family: 'DM Sans', sans-serif; min-width: 140px; flex: 1;
+    }
+    .gw-tag-inp::placeholder { color: #555; }
+    .gw-section-divider { font-size: 11px; font-weight: 600; color: var(--gw-orange); text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 10px; border-bottom: 1px solid #2e2e2e; padding-bottom: 8px; }
+    .gw-footer {
+      padding: 20px 32px 28px; display: flex; align-items: center;
+      justify-content: space-between; border-top: 1px solid var(--gw-border); margin-top: 16px;
+    }
+    .gw-step-count { font-size: 12px; color: #555; }
+    .gw-btn {
+      padding: 11px 28px; border-radius: 8px; font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none;
+    }
+    .gw-btn-back { background: transparent; color: var(--gw-muted); border: 1px solid var(--gw-border); }
+    .gw-btn-back:hover { color: #fff; border-color: #555; }
+    .gw-btn-next { background: var(--gw-orange); color: #fff; padding: 11px 32px; }
+    .gw-btn-next:hover { background: var(--gw-orange-hover); }
+    .gw-btn-next:disabled { opacity: 0.6; cursor: not-allowed; }
+    .gw-success { display: none; text-align: center; padding: 70px 32px 80px; }
+    .gw-success-icon {
+      width: 72px; height: 72px; background: rgba(255,140,0,0.12); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 32px;
+    }
+    .gw-success h2 { color: #fff; font-size: 22px; margin-bottom: 10px; }
+    .gw-success p { color: var(--gw-muted); font-size: 14px; line-height: 1.7; }
+    @media (max-width: 520px) {
+      .gw-card { border-radius: 12px; }
+      .gw-header, .gw-progress-wrap, .gw-body, .gw-footer { padding-left: 20px; padding-right: 20px; }
+      .gw-grid, .gw-two-col, .gw-tone-grid { grid-template-columns: 1fr; }
+      .gw-field.span2 { grid-column: 1; }
+      .gw-color-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="gw-card">
+  <div class="gw-header">
+    <div class="gw-logo">Grow<span>Wise</span></div>
+    <div class="gw-tagline">Dog Grooming — Website Intake</div>
+  </div>
+  <div class="gw-progress-wrap">
+    <div class="gw-progress-bar" id="gw-progress-bar"></div>
+    <div class="gw-progress-labels" id="gw-progress-labels"></div>
+  </div>
+  <div class="gw-body" id="gw-body"></div>
+  <div class="gw-footer" id="gw-footer">
+    <button class="gw-btn gw-btn-back" id="gw-back">Back</button>
+    <span class="gw-step-count" id="gw-step-count"></span>
+    <button class="gw-btn gw-btn-next" id="gw-next">Next →</button>
+  </div>
+  <div class="gw-success" id="gw-success">
+    <div class="gw-success-icon">🐾</div>
+    <h2>We've got everything we need!</h2>
+    <p>Your intake has been submitted to GrowWise.<br>We'll be in touch within 1 business day to get your project started.</p>
+  </div>
+</div>
+
+<script>
+const steps = [
+  {
+    label: "Business",
+    title: "Tell us about your grooming business",
+    sub: "Basic info to get us started.",
+    fields: () => `
+      <div class="gw-grid">
+        <div class="gw-field"><label>Business Name *</label><input type="text" id="f-bizname" placeholder="e.g. Pampered Paws Grooming"></div>
+        <div class="gw-field"><label>Owner / Contact Name *</label><input type="text" id="f-owner" placeholder="Your full name"></div>
+        <div class="gw-field"><label>Email Address *</label><input type="email" id="f-email" placeholder="you@yoursalon.com"></div>
+        <div class="gw-field"><label>Phone Number</label><input type="tel" id="f-phone" placeholder="(850) 555-0000"></div>
+        <div class="gw-field span2"><label>Business Address / Service Area</label><input type="text" id="f-address" placeholder="123 Main St, Pensacola FL — or 'Mobile grooming serving all of Santa Rosa County'"></div>
+        <div class="gw-field"><label>Business Type</label>
+          <select id="f-biztype">
+            <option value="">Select...</option>
+            <option>Brick-and-mortar salon</option>
+            <option>Mobile grooming (van/trailer)</option>
+            <option>Home-based studio</option>
+            <option>Both salon & mobile</option>
+          </select>
+        </div>
+        <div class="gw-field"><label>Years in Business</label>
+          <select id="f-years">
+            <option value="">Select...</option>
+            <option>Just starting out</option><option>1–2 years</option>
+            <option>3–5 years</option><option>5–10 years</option><option>10+ years</option>
+          </select>
+        </div>
+        <div class="gw-field span2"><label>Tell us about your business in your own words</label>
+          <textarea id="f-about" placeholder="What makes you different? Your vibe, your specialty, what you love about what you do..."></textarea>
+        </div>
+        <div class="gw-field"><label>Approx. Number of Groomers on Staff</label>
+          <select id="f-staff">
+            <option value="">Select...</option>
+            <option>Just me</option><option>2–3</option><option>4–6</option><option>7+</option>
+          </select>
+        </div>
+        <div class="gw-field"><label>Do you accept walk-ins?</label>
+          <select id="f-walkins">
+            <option value="">Select...</option>
+            <option>Yes, always</option><option>Sometimes</option><option>No, appointment only</option>
+          </select>
+        </div>
+      </div>`
+  },
+  {
+    label: "Services",
+    title: "What services do you offer?",
+    sub: "Select everything you want featured on your website.",
+    fields: () => {
+      const services = [
+        "Full groom (bath, dry, cut, style)","Bath & brush only","Nail trim",
+        "Nail grinding / dremeling","Ear cleaning","Teeth brushing",
+        "De-shedding treatment","Flea & tick treatment","De-matting",
+        "Puppy's first groom","Senior dog grooming","Cat grooming",
+        "Breed-specific styling","Hand-stripping","Creative / colored grooming",
+        "Mobile / in-home grooming","Drop-off & pick-up","Same-day appointments"
+      ];
+      return `
+        <div class="gw-checkbox-group" id="services-group">
+          ${services.map(s => `<div class="gw-check-item" data-val="${s}" onclick="toggleCheck(this)"><div class="gw-fake-check"></div><span>${s}</span></div>`).join('')}
+        </div>
+        <div style="margin-top:16px">
+          <div class="gw-field"><label>Any other services to add?</label>
+          <textarea id="f-services-other" placeholder="Specialty treatments, add-ons, packages, etc..."></textarea></div>
+        </div>`;
+    }
+  },
+  {
+    label: "Pricing",
+    title: "Pricing & booking info",
+    sub: "This helps us build out your services section accurately.",
+    fields: () => `
+      <div class="gw-grid">
+        <div class="gw-field span2">
+          <label>How is your pricing structured?</label>
+          <div class="gw-radio-group" id="pricing-group">
+            ${['Flat rate per service','By dog size / weight','By breed','By time / complexity','I use packages','Mix of the above'].map(p =>
+              `<div class="gw-radio-item" data-val="${p}" onclick="toggleRadioEl(this,'pricing-group')"><div class="gw-fake-radio"></div><span>${p}</span></div>`
+            ).join('')}
+          </div>
+        </div>
+        <div class="gw-field span2">
+          <label>Do you want pricing listed publicly on your website?</label>
+          <div class="gw-radio-group" id="showprice-group">
+            ${['Yes — show exact prices','Show starting prices only','No — quote by request','Not sure yet'].map(p =>
+              `<div class="gw-radio-item" data-val="${p}" onclick="toggleRadioEl(this,'showprice-group')"><div class="gw-fake-radio"></div><span>${p}</span></div>`
+            ).join('')}
+          </div>
+        </div>
+        <div class="gw-field span2">
+          <label>Approximate Price Range (optional — for internal reference)</label>
+          <textarea id="f-pricing-notes" placeholder="e.g. Small dogs $45–$65 full groom, Large dogs $75–$120, add-ons $10–$20 each..."></textarea>
+        </div>
+        <div class="gw-field span2">
+          <label>How do clients currently book with you?</label>
+          <div class="gw-checkbox-group" id="booking-group">
+            ${['Phone call','Text message','Email','Facebook / Instagram DM','Online booking software','Walk-in / no booking needed'].map(b =>
+              `<div class="gw-check-item" data-val="${b}" onclick="toggleCheck(this)"><div class="gw-fake-check"></div><span>${b}</span></div>`
+            ).join('')}
+          </div>
+        </div>
+        <div class="gw-field span2"><label>If you use booking software, which one?</label>
+          <input type="text" id="f-booking-software" placeholder="e.g. MoeGo, 123Pet, Vagaro, Booksy, Google Calendar...">
+        </div>
+        <div class="gw-field span2"><label>Do you have a deposit or cancellation policy?</label>
+          <textarea id="f-cancel-policy" placeholder="Describe your policy — or leave blank if none..."></textarea>
+        </div>
+      </div>`
+  },
+  {
+    label: "Pages",
+    title: "What pages do you need?",
+    sub: "Select every page you want on your website.",
+    fields: () => {
+      const pages = [
+        "Home","About / Our Story","Services & Pricing","Service Area",
+        "Booking / Appointment Request","Contact","Photo Gallery / Before & After",
+        "Testimonials / Reviews","Meet the Team","FAQ","Blog / Tips",
+        "Privacy Policy","Terms of Service"
+      ];
+      return `
+        <div class="gw-checkbox-group" id="pages-group">
+          ${pages.map(p => `<div class="gw-check-item" data-val="${p}" onclick="toggleCheck(this)"><div class="gw-fake-check"></div><span>${p}</span></div>`).join('')}
+        </div>
+        <div style="margin-top:14px">
+          <div class="gw-field"><label>Any custom pages not listed?</label>
+          <textarea id="f-pages-other" placeholder="e.g. 'Breed Guide', 'Gift Cards', 'Franchise Info'..."></textarea></div>
+        </div>`;
+    }
+  },
+  {
+    label: "Design",
+    title: "Style & branding",
+    sub: "Help us nail the look and feel of your site.",
+    fields: () => `
+      <div class="gw-grid">
+        <div class="gw-field span2">
+          <label>What vibe should your website give off?</label>
+          <div class="gw-tone-grid" id="tone-group">
+            ${[
+              ["Warm & Friendly","Welcoming, approachable, homey"],
+              ["Clean & Professional","Polished, organized, trustworthy"],
+              ["Fun & Playful","Bright, energetic, personality-packed"],
+              ["Luxury & Premium","Upscale spa feel, sophisticated"],
+              ["Modern & Minimal","Sleek, simple, no clutter"],
+              ["Rustic & Natural","Earthy, cozy, organic vibes"]
+            ].map(([n,d]) => `
+              <div class="gw-tone-item" data-val="${n}" onclick="toggleRadioEl(this,'tone-group')">
+                <div class="gw-tone-name">${n}</div>
+                <div class="gw-tone-desc">${d}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+        <div class="gw-field span2">
+          <label>Pick your closest brand color</label>
+          <div class="gw-color-grid" id="color-group">
+            ${['#E8A0BF','#A8D8EA','#7BC67E','#FF8C00','#6C63FF','#F76D6D','#4A90D9','#F5CBA7','#2C3E50','#1ABC9C'].map(c =>
+              `<div class="gw-color-swatch" style="background:${c}" data-val="${c}" onclick="toggleColor(this)" title="${c}"></div>`
+            ).join('')}
+          </div>
+          <input type="text" id="f-custom-color" placeholder="Or type your hex code: #FF8C00" style="margin-top:8px">
+        </div>
+        <div class="gw-field span2">
+          <label>Website inspiration links (press Enter after each URL)</label>
+          <div class="gw-tag-input-wrap" id="inspo-wrap" onclick="document.getElementById('inspo-inp').focus()">
+            <input class="gw-tag-inp" id="inspo-inp" placeholder="Paste a URL and press Enter..." onkeydown="addInspoTag(event)">
+          </div>
+        </div>
+        <div class="gw-field span2">
+          <label>What brand assets do you already have?</label>
+          <div class="gw-checkbox-group" id="assets-group">
+            ${['Logo','Brand colors defined','Professional photos of dogs / work','Video content','None yet — starting from scratch'].map(a =>
+              `<div class="gw-check-item" data-val="${a}" onclick="toggleCheck(this)"><div class="gw-fake-check"></div><span>${a}</span></div>`
+            ).join('')}
+          </div>
+        </div>
+        <div class="gw-field span2"><label>Any words, phrases or feelings you want your brand to communicate?</label>
+          <textarea id="f-brand-words" placeholder="e.g. 'safe', 'gentle', 'expert', 'fun', 'luxury'... anything goes"></textarea>
+        </div>
+      </div>`
+  },
+  {
+    label: "Details",
+    title: "Final details & launch info",
+    sub: "Last step — almost there!",
+    fields: () => `
+      <div class="gw-grid">
+        <div class="gw-field span2">
+          <label>What breeds do you specialize in or most commonly groom?</label>
+          <textarea id="f-breeds" placeholder="e.g. Golden Retrievers, Doodles, small dogs, all breeds welcome..."></textarea>
+        </div>
+        <div class="gw-field span2">
+          <label>Do you have any policies or restrictions?</label>
+          <div class="gw-checkbox-group" id="policy-group">
+            ${[
+              'Dogs must be up-to-date on vaccinations',
+              'Aggressive dogs require a consultation first',
+              'Cats accepted (separate from dogs)',
+              'Size limit (max weight)',
+              'No intact/unneutered dogs',
+              'No specific restrictions'
+            ].map(p => `<div class="gw-check-item" data-val="${p}" onclick="toggleCheck(this)"><div class="gw-fake-check"></div><span>${p}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="gw-field span2"><label>Any other policies to mention?</label>
+          <textarea id="f-policy-other" placeholder="Optional..."></textarea>
+        </div>
+        <div class="gw-field span2">
+          <label>Do you have a domain name?</label>
+          <div class="gw-radio-group" id="domain-group">
+            ${['Yes, I own one','No, I need one','Not sure'].map(d =>
+              `<div class="gw-radio-item" data-val="${d}" onclick="toggleRadioEl(this,'domain-group')"><div class="gw-fake-radio"></div><span>${d}</span></div>`
+            ).join('')}
+          </div>
+        </div>
+        <div class="gw-field span2"><label>If yes, what's your domain?</label>
+          <input type="url" id="f-domain" placeholder="https://yourgrooming.com">
+        </div>
+        <div class="gw-field span2">
+          <label>Anything else we should know?</label>
+          <textarea id="f-notes" placeholder="Competitors to reference, things you definitely don't want, specific requests, anything goes..." style="min-height:110px"></textarea>
+        </div>
+        <div class="gw-field span2"><label>How did you hear about GrowWise?</label>
+          <select id="f-referral">
+            <option value="">Select...</option>
+            <option>Google Search</option><option>Social Media</option>
+            <option>Friend / Referral</option><option>Cold outreach</option><option>Other</option>
+          </select>
+        </div>
+      </div>`
+  }
+];
+
+const state = { current: 0, saved: {} };
+const inspoTags = [];
+
+function renderProgress() {
+  const bar = document.getElementById('gw-progress-bar');
+  const labels = document.getElementById('gw-progress-labels');
+  let b = '', l = '';
+  steps.forEach((s, i) => {
+    const cls = i < state.current ? 'done' : i === state.current ? 'active' : 'todo';
+    b += `<div class="gw-step-dot ${cls}">${i < state.current ? '✓' : i + 1}</div>`;
+    if (i < steps.length - 1) b += `<div class="gw-step-line ${i < state.current ? 'done' : ''}"></div>`;
+    l += `<div class="gw-progress-label ${i === state.current ? 'active' : ''}">${s.label}</div>`;
+  });
+  bar.innerHTML = b;
+  labels.innerHTML = l;
+}
+
+function renderStep() {
+  const step = steps[state.current];
+  document.getElementById('gw-body').innerHTML = `
+    <div class="gw-step-title">${step.title}</div>
+    <div class="gw-step-sub">${step.sub}</div>
+    ${step.fields()}`;
+  document.getElementById('gw-step-count').textContent = `Step ${state.current + 1} of ${steps.length}`;
+  document.getElementById('gw-back').style.visibility = state.current === 0 ? 'hidden' : 'visible';
+  const next = document.getElementById('gw-next');
+  next.textContent = state.current === steps.length - 1 ? 'Submit →' : 'Next →';
+  next.onclick = state.current === steps.length - 1 ? submitForm : goNext;
+  restoreState();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function saveState() {
+  const inputs = document.querySelectorAll('#gw-body input[type=text], #gw-body input[type=email], #gw-body input[type=tel], #gw-body input[type=url], #gw-body input[type=number], #gw-body textarea, #gw-body select');
+  if (!state.saved[state.current]) state.saved[state.current] = {};
+  inputs.forEach(inp => { if (inp.id) state.saved[state.current][inp.id] = inp.value; });
+  const checked = document.querySelectorAll('#gw-body .gw-check-item.selected, #gw-body .gw-radio-item.selected, #gw-body .gw-tone-item.selected');
+  state.saved[state.current]._selected = [...checked].map(el => el.dataset.val);
+  const colorSel = document.querySelector('#gw-body .gw-color-swatch.selected');
+  if (colorSel) state.saved[state.current]._color = colorSel.dataset.val;
+}
+
+function restoreState() {
+  const saved = state.saved[state.current];
+  if (!saved) return;
+  Object.keys(saved).forEach(k => {
+    if (k.startsWith('_')) return;
+    const el = document.getElementById(k);
+    if (el) el.value = saved[k];
+  });
+  if (saved._selected) {
+    saved._selected.forEach(val => {
+      const el = document.querySelector(`[data-val="${CSS.escape(val)}"]`);
+      if (el) el.classList.add('selected');
+    });
+  }
+  if (saved._color) {
+    const sw = document.querySelector(`.gw-color-swatch[data-val="${CSS.escape(saved._color)}"]`);
+    if (sw) sw.classList.add('selected');
+  }
+}
+
+function toggleCheck(el) { el.classList.toggle('selected'); }
+
+function toggleRadioEl(el, groupId) {
+  const group = document.getElementById(groupId);
+  if (group) group.querySelectorAll('.gw-radio-item, .gw-tone-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function toggleColor(el) {
+  document.querySelectorAll('.gw-color-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function addInspoTag(e) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const inp = document.getElementById('inspo-inp');
+  const val = inp.value.trim();
+  if (!val) return;
+  inspoTags.push(val);
+  const wrap = document.getElementById('inspo-wrap');
+  const tag = document.createElement('div');
+  tag.className = 'gw-tag';
+  tag.innerHTML = `<span>${val}</span><span class="gw-tag-x" onclick="this.parentElement.remove()">×</span>`;
+  wrap.insertBefore(tag, inp);
+  inp.value = '';
+}
+
+function goNext() { saveState(); state.current++; renderProgress(); renderStep(); }
+function goBack() { saveState(); state.current--; renderProgress(); renderStep(); }
+
+async function submitForm() {
+  saveState();
+
+  const fieldMap = {
+    'f-bizname': 'Business Name',
+    'f-owner': 'Contact Name',
+    'f-email': 'Email',
+    'f-phone': 'Phone',
+    'f-address': 'Business Address / Service Area',
+    'f-biztype': 'Business Type',
+    'f-years': 'Years in Business',
+    'f-staff': 'Number of Groomers',
+    'f-walkins': 'Walk-ins Accepted',
+    'f-about': 'About the Business',
+    'f-services-other': 'Additional Services',
+    'f-pricing-notes': 'Pricing Notes',
+    'f-booking-software': 'Booking Software Used',
+    'f-cancel-policy': 'Cancellation Policy',
+    'f-pages-other': 'Custom Pages',
+    'f-custom-color': 'Custom Brand Color',
+    'f-brand-words': 'Brand Words / Feelings',
+    'f-breeds': 'Breeds Specialization',
+    'f-policy-other': 'Other Policies',
+    'f-domain': 'Domain URL',
+    'f-notes': 'Additional Notes',
+    'f-referral': 'How They Heard About GrowWise'
+  };
+
+  const selectionLabels = {
+    1: 'Services Offered',
+    2: 'Pricing Structure & Show Pricing & Booking Methods',
+    3: 'Pages Needed',
+    4: 'Website Tone & Brand Assets',
+    5: 'Policies & Timeline & Budget & Domain Status'
+  };
+
+  const payload = {};
+
+  Object.entries(fieldMap).forEach(([id, label]) => {
+    for (const stepData of Object.values(state.saved)) {
+      if (stepData[id] !== undefined && stepData[id] !== '') {
+        payload[label] = stepData[id];
+      }
+    }
+  });
+
+  for (const [stepIdx, stepData] of Object.entries(state.saved)) {
+    const label = selectionLabels[stepIdx];
+    if (label && stepData._selected && stepData._selected.length > 0) {
+      payload[label] = stepData._selected.join(', ');
+    }
+    if (stepData._color) payload['Brand Color (Selected)'] = stepData._color;
+  }
+
+  if (inspoTags.length > 0) payload['Inspiration Links'] = inspoTags.join(', ');
+
+  const nextBtn = document.getElementById('gw-next');
+  nextBtn.textContent = 'Submitting...';
+  nextBtn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/xyknbnpg', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      document.getElementById('gw-body').style.display = 'none';
+      document.getElementById('gw-footer').style.display = 'none';
+      document.getElementById('gw-progress-bar').parentElement.style.display = 'none';
+      document.getElementById('gw-success').style.display = 'block';
+    } else {
+      const data = await res.json();
+      alert('Submission failed: ' + (data.error || 'Unknown error. Please try again.'));
+      nextBtn.textContent = 'Submit →';
+      nextBtn.disabled = false;
+    }
+  } catch (err) {
+    alert('Network error. Please check your connection and try again.');
+    nextBtn.textContent = 'Submit →';
+    nextBtn.disabled = false;
+  }
+}
+
+document.getElementById('gw-back').onclick = goBack;
+document.getElementById('gw-next').onclick = goNext;
+renderProgress();
+renderStep();
+</script>
+</body>
+</html>
